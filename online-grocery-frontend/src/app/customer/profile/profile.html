@@ -1,0 +1,17 @@
+<div class="container">
+  <h2>My Profile</h2>
+
+  <label>Name</label>
+  <input [(ngModel)]="user.name">
+
+  <label>Email</label>
+  <input [(ngModel)]="user.email">
+
+  <label>Address</label>
+  <textarea [(ngModel)]="user.address"></textarea>
+
+  <label>Phone</label>
+  <input [(ngModel)]="user.phone">
+
+  <button (click)="updateProfile()">Update</button>
+</div>

@@ -1,0 +1,36 @@
+.container {
+  width: 95%;
+  margin: 30px auto;
+}
+
+input {
+  padding: 8px;
+  width: 300px;
+  margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  background: white;
+  border-collapse: collapse;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+th {
+  background-color: #f1f1f1;
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-top: 1px solid #ddd;
+}
+
+tr:hover {
+  background-color: #fafafa;
+}
+
+button {
+  margin-right: 5px;
+}

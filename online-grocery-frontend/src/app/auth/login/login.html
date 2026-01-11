@@ -1,0 +1,46 @@
+<!-- 
+
+
+<div class="container">
+  <h2>Login</h2>
+
+  <label>Email</label><br>
+  <input type="text"><br><br>
+
+  <label>Password</label><br>
+  <input type="password"><br><br>
+
+ 
+
+<label>Role</label>
+<select [(ngModel)]="selectedRole">
+  <option value="">Select</option>
+  <option value="ADMIN">ADMIN</option>
+  <option value="CUSTOMER">CUSTOMER</option>
+</select>
+
+<button class="primary" (click)="login()">Login</button>
+
+
+
+  <p>
+    New user?
+    <a routerLink="/register">Register here</a>
+  </p>
+</div> -->
+<div class="container">
+  <h2>Login</h2>
+
+  <label>Email</label><br>
+  <input type="email" [(ngModel)]="email"><br><br>
+
+  <label>Password</label><br>
+  <input type="password" [(ngModel)]="password"><br><br>
+
+  <button class="primary" (click)="login()">Login</button>
+
+  <p>
+    New user?
+    <a routerLink="/register">Register here</a>
+  </p>
+</div>

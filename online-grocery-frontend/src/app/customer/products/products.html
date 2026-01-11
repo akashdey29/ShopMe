@@ -1,0 +1,68 @@
+<!-- 
+<div class="container">
+
+  <h2>Products</h2>
+
+  
+  <input type="text"
+         placeholder="Search product"
+         [(ngModel)]="searchText"
+         (input)="searchByName()">
+
+ 
+  <select [(ngModel)]="selectedCategory"
+          (change)="filterByCategory()">
+    <option value="">All Categories</option>
+    <option *ngFor="let c of categories" [value]="c.name">
+      {{ c.name }}
+    </option>
+  </select>
+
+
+  <div class="product-list">
+    <div class="card" *ngFor="let p of products">
+      <h4>{{ p.name }}</h4>
+      <p>Category: {{ p.category.name }}</p>
+      <p>Price: ₹{{ p.price }}</p>
+      <p>Available: {{ p.quantity }}</p>
+
+      <button class="secondary">Add to Cart</button>
+    </div>
+  </div>
+
+</div> -->
+<div class="container">
+
+  <h2>Products</h2>
+
+  <!-- Search -->
+  <input type="text"
+         placeholder="Search product"
+         [(ngModel)]="searchText"
+         (input)="searchByName()">
+
+  <!-- Category Filter -->
+  <select [(ngModel)]="selectedCategory"
+          (change)="filterByCategory()">
+    <option value="">All Categories</option>
+    <option *ngFor="let c of categories" [value]="c.name">
+      {{ c.name }}
+    </option>
+  </select>
+
+  <!-- Products -->
+  <div class="product-list">
+    <div class="card" *ngFor="let p of products">
+      <h4>{{ p.name }}</h4>
+      <p>Category: {{ p.category.name }}</p>
+      <p>Price: ₹{{ p.price }}</p>
+      <p>Available: {{ p.quantity }}</p>
+
+      <!-- ✅ FIXED BUTTON -->
+      <button class="secondary" (click)="addToCart(p)">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+</div>

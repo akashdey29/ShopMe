@@ -1,0 +1,37 @@
+<!-- <div class="container">
+  <h2>Customer Orders</h2>
+
+  <div *ngFor="let o of orders" class="order-card">
+    <p>Order ID: {{ o.id }}</p>
+    <p>Payment: {{ o.paymentMethod }}</p>
+    <p>Total: ₹{{ o.total }}</p>
+  </div>
+
+  <p *ngIf="orders.length === 0">No orders found</p>
+</div> -->
+<div class="container">
+  <h2>Orders</h2>
+
+  <p *ngIf="orders.length === 0">No orders found</p>
+
+  <div *ngFor="let o of orders" class="order-card">
+
+    <p><b>Order ID:</b> {{ o.id }}</p>
+
+    <p><b>Date:</b> {{ o.orderDate | date:'medium' }}</p>
+
+    <p><b>Payment:</b> {{ o.paymentMethod }}</p>
+
+    <p><b>Total:</b> ₹{{ o.totalAmount }}</p>
+
+    <h4>Items</h4>
+    <ul>
+      <li *ngFor="let item of o.items">
+        {{ item.product.name }}
+        × {{ item.quantity }}
+        — ₹{{ item.price * item.quantity }}
+      </li>
+    </ul>
+
+  </div>
+</div>

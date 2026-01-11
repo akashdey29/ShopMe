@@ -1,0 +1,61 @@
+<!-- <div class="container">
+  <h2>Products</h2>
+
+  <input placeholder="Product name" [(ngModel)]="product.name" />
+  <input placeholder="Category" [(ngModel)]="product.category" />
+  <input type="number" placeholder="Price" [(ngModel)]="product.price" />
+  <input type="number" placeholder="Quantity" [(ngModel)]="product.quantity" />
+
+  <button class="secondary" (click)="addProduct()">Add Product</button>
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Quantity</th>
+    </tr>
+
+    <tr *ngFor="let p of products">
+      <td>{{ p.name }}</td>
+      <td>{{ p.category }}</td>
+      <td>{{ p.price }}</td>
+      <td>{{ p.quantity }}</td>
+    </tr>
+  </table>
+</div> -->
+<div class="container">
+
+  <h2>Add Product</h2>
+
+  <input placeholder="Product name"
+         [(ngModel)]="product.name"><br><br>
+
+  <input type="number"
+         placeholder="Price"
+         [(ngModel)]="product.price"><br><br>
+
+  <input type="number"
+         placeholder="Quantity"
+         [(ngModel)]="product.quantity"><br><br>
+
+  <select [(ngModel)]="selectedCategoryId">
+    <option value="">Select Category</option>
+    <option *ngFor="let c of categories" [value]="c.id">
+      {{ c.name }}
+    </option>
+  </select><br><br>
+
+  <button class="primary" (click)="addProduct()">Add Product</button>
+
+  <hr>
+
+  <h3>Products</h3>
+
+  <ul>
+    <li *ngFor="let p of products">
+      {{ p.name }} - ₹{{ p.price }} ({{ p.category.name }})
+    </li>
+  </ul>
+
+</div>

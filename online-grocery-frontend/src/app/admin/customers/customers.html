@@ -1,0 +1,33 @@
+<div class="container">
+  <h2>Customers</h2>
+
+  <input
+    type="text"
+    placeholder="Search by name or email domain"
+    [(ngModel)]="searchText"
+  />
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <tr *ngFor="let c of filteredCustomers">
+      <td>{{ c.name }}</td>
+      <td>{{ c.email }}</td>
+      <td>{{ c.phone }}</td>
+      <td>{{ c.status }}</td>
+     <td>
+  <button (click)="toggleStatus(c)">
+    {{ c.status === 'ACTIVE' ? 'Deactivate' : 'Activate' }}
+  </button>
+  <button (click)="viewOrders(c)">Orders</button>
+</td>
+
+    </tr>
+  </table>
+</div>

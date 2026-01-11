@@ -1,0 +1,61 @@
+<!-- 
+ <nav class="navbar">
+  <div class="logo">Online Grocery</div>
+
+ <div class="links">
+
+  <ng-container *ngIf="authService.isAdmin()">
+    <a routerLink="/admin" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/admin/customers" routerLinkActive="active">Customers</a>
+    <a routerLink="/admin/categories" routerLinkActive="active">Categories</a>
+    <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+  </ng-container>
+
+
+  <ng-container *ngIf="authService.isCustomer()">
+    <a routerLink="/customer" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/customer/products" routerLinkActive="active">Products</a>
+    <a routerLink="/customer/cart" routerLinkActive="active">Cart</a>
+    <a routerLink="/customer/orders" routerLinkActive="active">Orders</a>
+    <a routerLink="/customer/profile" routerLinkActive="active">Profile</a>
+  </ng-container>
+
+
+  <a *ngIf="authService.getRole()"
+     routerLink="/login"
+     class="logout"
+     (click)="authService.logout()">
+     Logout
+  </a>
+</div>
+
+</nav> -->
+<nav class="navbar" *ngIf="userService.isLoggedIn()">
+  <div class="logo">Online Grocery</div>
+
+  <div class="links">
+
+    <!-- ADMIN LINKS -->
+    <ng-container *ngIf="userService.isAdmin()">
+      <a routerLink="/admin">Dashboard</a>
+      <a routerLink="/admin/customers">Customers</a>
+      <a routerLink="/admin/categories">Categories</a>
+      <a routerLink="/admin/products">Products</a>
+    </ng-container>
+
+    <!-- CUSTOMER LINKS -->
+    <ng-container *ngIf="userService.isCustomer()">
+      <a routerLink="/customer">Dashboard</a>
+      <a routerLink="/customer/products">Products</a>
+      <a routerLink="/customer/cart">Cart</a>
+      <a routerLink="/customer/orders">Orders</a>
+      <a routerLink="/customer/profile">Profile</a>
+    </ng-container>
+
+    <!-- LOGOUT -->
+    <a routerLink="/login" class="logout" (click)="logout()">
+      Logout
+    </a>
+
+  </div>
+</nav>

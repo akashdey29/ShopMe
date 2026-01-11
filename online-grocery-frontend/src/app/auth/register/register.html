@@ -1,0 +1,27 @@
+<div class="container">
+  <h2>Register</h2>
+
+  <label>Full Name</label><br>
+  <input type="text" [(ngModel)]="user.name"><br><br>
+
+  <label>Email</label><br>
+  <input type="email" [(ngModel)]="user.email"><br><br>
+
+  <label>Password</label><br>
+  <input type="password" [(ngModel)]="user.password"><br><br>
+
+  <label>Address</label><br>
+  <textarea rows="3" [(ngModel)]="user.address"></textarea><br><br>
+
+  <label>Phone Number</label><br>
+  <input type="text"
+         placeholder="10 digit number"
+         [(ngModel)]="user.phone"><br><br>
+
+  <button class="primary" (click)="register()">Register</button>
+
+  <p>
+    Already a user?
+    <a routerLink="/login">Login here</a>
+  </p>
+</div>

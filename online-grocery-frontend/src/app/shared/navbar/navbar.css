@@ -1,0 +1,45 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2e7d32;
+  padding: 12px 20px;
+  color: white;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.links a {
+  margin-left: 15px;
+  color: white;
+  font-size: 14px;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+.logout {
+  background-color: #c62828;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+.links a.active {
+  border-bottom: 2px solid #fff;
+  padding-bottom: 2px;
+}
+
+@media (max-width: 768px) {
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .links a {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,31 @@
+<div class="container">
+  <h2>My Cart</h2>
+
+  <div *ngFor="let item of cartItems">
+    <p>
+      {{ item.name }} |
+      Qty: {{ item.quantity }} |
+      ₹{{ item.price * item.quantity }}
+    </p>
+  </div>
+
+  <p *ngIf="cartItems.length === 0">Cart is empty</p>
+
+  <h3 *ngIf="cartItems.length > 0">
+    Total: ₹{{ totalAmount }}
+  </h3>
+
+  <div *ngIf="cartItems.length > 0">
+    <label>Payment Method</label><br>
+    <select [(ngModel)]="paymentMethod">
+      <option value="">Select</option>
+      <option>COD</option>
+      <option>UPI</option>
+      <option>Credit Card</option>
+      <option>Debit Card</option>
+      <option>Net Banking</option>
+    </select><br><br>
+
+    <button (click)="placeOrder()">Place Order</button>
+  </div>
+</div>
